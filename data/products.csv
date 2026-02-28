@@ -1,0 +1,11 @@
+product_id,product_name,category,unit_cost
+1,DV Laptop Pro 15,Hardware,85000
+2,DV Desktop Workstation,Hardware,72000
+3,DV Server Rack,Hardware,280000
+4,Monitor 24" Full HD,Hardware,22000
+5,Printer & POS Terminal,Hardware,45000
+6,DV POS Software,Software,25000
+7,DV Accounting Suite,Software,18000
+8,Antivirus & Security Pack,Software,8000
+9,Cloud Backup & Storage,Software,12000
+10,Microsoft 365 Licences,Software,15000

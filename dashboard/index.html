@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DV Tech – Sales & Revenue Dashboard | Kenya</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a222d;
+      --border: #2d3a4a;
+      --text: #e6edf3;
+      --muted: #8b9cb3;
+      --accent: #3b82f6;
+      --accent-dim: #2563eb;
+      --success: #22c55e;
+      --warning: #eab308;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .kpi-value.highlight { color: var(--success); }
+    .kpi-value.accent { color: var(--accent); }
+    .insight-banner {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0.04) 100%);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9375rem;
+    }
+    .insight-banner strong { color: var(--success); }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .chart-card h3 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .chart-card.full-width {
+      grid-column: 1 / -1;
+    }
+    .chart-container {
+      position: relative;
+      height: 280px;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <div class="logo">DV <span>Tech</span></div>
+      <div class="subtitle">Kenya · Hardware &amp; Software · Data-informed decisions</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Revenue YTD</div>
+        <div class="kpi-value accent" id="kpi-revenue">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">YOY Growth</div>
+        <div class="kpi-value highlight" id="kpi-yoy">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Top Region</div>
+        <div class="kpi-value" id="kpi-region">—</div>
+      </div>
+    </div>
+
+    <div class="insight-banner">
+      <strong>Result:</strong> This dashboard provides actionable insights that would lead to a potential revenue increase of <strong id="insight-pct">7</strong>% in the next quarter.
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card full-width">
+        <h3>Revenue growth (last 12 months)</h3>
+        <div class="chart-container">
+          <canvas id="chartRevenue"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Year-over-year trends</h3>
+        <div class="chart-container">
+          <canvas id="chartYoy"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Region-wise sales performance</h3>
+        <div class="chart-container">
+          <canvas id="chartRegions"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    DV Tech · Kenyan company · Hardware &amp; Software · Nairobi, Kenya · SQL + analytics
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const d = dashboardData;
+    const fmt = (n) => new Intl.NumberFormat('en-KE', { style: 'currency', currency: 'KES', maximumFractionDigits: 0 }).format(n);
+
+    // KPIs
+    document.getElementById('kpi-revenue').textContent = fmt(d.kpis.totalRevenueYTD);
+    document.getElementById('kpi-yoy').textContent = '+' + d.kpis.yoyGrowthPct + '%';
+    document.getElementById('kpi-region').textContent = d.kpis.topRegion;
+    document.getElementById('insight-pct').textContent = d.kpis.potentialRevenueLift;
+
+    // Revenue growth line chart
+    new Chart(document.getElementById('chartRevenue'), {
+      type: 'line',
+      data: {
+        labels: d.revenueByMonth.map(x => x.month),
+        datasets: [{
+          label: 'Revenue',
+          data: d.revenueByMonth.map(x => x.revenue),
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59, 130, 246, 0.08)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: 'rgba(45,58,74,0.6)' }, ticks: { color: '#8b9cb3', maxRotation: 45 } },
+          y: { grid: { color: 'rgba(45,58,74,0.6)' }, ticks: { color: '#8b9cb3', callback: v => fmt(v) } }
+        }
+      }
+    });
+
+    // YOY bar chart
+    new Chart(document.getElementById('chartYoy'), {
+      type: 'bar',
+      data: {
+        labels: d.yoyByMonth.map(x => x.month),
+        datasets: [
+          { label: 'Current year', data: d.yoyByMonth.map(x => x.currentYear), backgroundColor: 'rgba(59, 130, 246, 0.8)' },
+          { label: 'Prior year', data: d.yoyByMonth.map(x => x.priorYear), backgroundColor: 'rgba(139, 156, 179, 0.5)' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#8b9cb3' } },
+          y: { grid: { color: 'rgba(45,58,74,0.6)' }, ticks: { color: '#8b9cb3', callback: v => fmt(v) } }
+        }
+      }
+    });
+
+    // Region sales bar chart
+    new Chart(document.getElementById('chartRegions'), {
+      type: 'bar',
+      data: {
+        labels: d.regionSales.map(x => x.region),
+        datasets: [{
+          label: 'Revenue',
+          data: d.regionSales.map(x => x.revenue),
+          backgroundColor: ['#3b82f6', '#22c55e', '#eab308', '#f97316', '#8b5cf6']
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: 'rgba(45,58,74,0.6)' }, ticks: { color: '#8b9cb3', callback: v => fmt(v) } },
+          y: { grid: { display: false }, ticks: { color: '#8b9cb3' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
